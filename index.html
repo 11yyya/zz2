@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雾中抵达：一场研学接待危机</title>
+  <style>
+    :root {
+      --bg: #f7f1e6;
+      --panel: #fffaf0;
+      --panel-strong: #f1e4d0;
+      --ink: #21313d;
+      --muted: #64717a;
+      --blue: #1f4e5f;
+      --green: #386b58;
+      --brown: #b88755;
+      --line: #dfd0bc;
+      --danger: #9f3f36;
+      --good: #2f7554;
+      --shadow: 0 18px 45px rgba(53, 43, 31, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0)),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: calc(100vh - 96px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(310px, 0.88fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-text {
+      padding: 24px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      color: var(--green);
+      background: rgba(255, 250, 240, 0.72);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      color: var(--blue);
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      color: var(--blue);
+      font-size: clamp(26px, 3vw, 38px);
+      margin: 0 0 16px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+
+    p {
+      line-height: 1.8;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: #354653;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.85;
+    }
+
+    .panel {
+      background: rgba(255, 250, 240, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel {
+      padding: 24px;
+    }
+
+    .avatar-large {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--green);
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .objective-list,
+    .plain-list {
+      padding-left: 20px;
+      line-height: 1.9;
+      color: #344650;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 50px;
+      padding: 13px 18px;
+      color: #fff;
+      background: var(--blue);
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(31, 78, 95, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover,
+    .choice:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(31, 78, 95, 0.18);
+    }
+
+    .btn.secondary {
+      color: var(--blue);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .btn.brown {
+      background: var(--brown);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .role-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .role-card {
+      padding: 18px;
+      border-left: 5px solid var(--brown);
+    }
+
+    .role-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.1;
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel-strong);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .story-card {
+      padding: 22px;
+    }
+
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .scene-box,
+    .dialogue-box,
+    .thought-box,
+    .feedback-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+      background: #fffdf8;
+    }
+
+    .dialogue-box {
+      border-left: 5px solid var(--blue);
+    }
+
+    .thought-box {
+      border-left: 5px solid var(--brown);
+      background: #fff8ed;
+    }
+
+    .branch-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .branch-page-note {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .choice {
+      width: 100%;
+      min-height: 68px;
+      padding: 15px 16px;
+      border: 1px solid #cdbda7;
+      border-left: 6px solid var(--brown);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.65;
+      font-size: 17px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice strong {
+      color: var(--blue);
+      margin-right: 6px;
+    }
+
+    .side-panel {
+      padding: 18px;
+      position: sticky;
+      top: 14px;
+    }
+
+    .progress-wrap {
+      margin: 12px 0 18px;
+    }
+
+    .progress-bar,
+    .meter {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #eadcc9;
+    }
+
+    .progress-fill,
+    .meter-fill {
+      height: 100%;
+      width: 0;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .stat {
+      margin: 12px 0;
+    }
+
+    .stat-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      color: #354653;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .delta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .delta {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f1e4d0;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .delta.negative {
+      color: var(--danger);
+    }
+
+    .delta.positive {
+      color: var(--good);
+    }
+
+    .path-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .path-item {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffdf8;
+      line-height: 1.7;
+    }
+
+    .analysis-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    .analysis-card {
+      padding: 16px;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(80px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .story-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        position: static;
+      }
+
+      .role-grid,
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-panel,
+      .story-card,
+      .side-panel {
+        padding: 16px;
+      }
+
+      .choice {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">旅</div>
+        <div>中职旅游服务互动叙事学习网页</div>
+      </div>
+      <span class="tag" id="screenTag">课堂展示</span>
+    </header>
+
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow">视觉小说式职业情境学习</span>
+          <h1>雾中抵达：一场研学接待危机</h1>
+          <p class="lead">你将扮演中职旅游服务专业实习生林夏，在海屿古城文旅中心完成第一次大型研学团独立接待。大雾、降雨、排队、投诉和多类游客需求同时出现，每一次回应都会改变后续局面。</p>
+          <div class="actions">
+            <button class="btn" onclick="showRoles()">查看角色关系</button>
+            <button class="btn brown" onclick="startStory()">开始接待任务</button>
+          </div>
+        </div>
+        <aside class="panel hero-panel">
+          <div class="avatar-large">林夏</div>
+          <h3>主角身份</h3>
+          <p>中职旅游服务专业二年级学生，正在“海屿古城文旅中心”岗位实习。她讲解稿背得很熟，却还在学习如何面对真实游客的情绪与复杂需求。</p>
+          <h3>课程目标</h3>
+          <ol class="objective-list">
+            <li>识别不同游客的真实需求。</li>
+            <li>在复杂服务情境中作出合理选择。</li>
+            <li>使用礼貌、清楚、有安抚作用的职业语言。</li>
+            <li>理解不同服务选择带来的后果。</li>
+            <li>通过剧情复盘提升服务意识和职业反思能力。</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="rolesScreen" class="screen">
+      <div class="panel story-card">
+        <h2>角色关系与服务冲突</h2>
+        <p>这些角色会在同一天进入林夏的服务现场。请留意：他们说出口的问题，往往只是表层问题；真正需要识别的是安全、效率、体验、尊重和学习成果。</p>
+        <div class="grid role-grid" id="roleGrid"></div>
+        <div class="actions">
+          <button class="btn secondary" onclick="showHome()">返回首页</button>
+          <button class="btn" onclick="startStory()">开始接待任务</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="storyScreen" class="screen">
+      <div class="story-layout">
+        <article class="panel story-card">
+          <h2 id="chapterTitle"></h2>
+          <div class="chapter-meta">
+            <span class="tag" id="chapterPlace"></span>
+            <span class="tag" id="chapterRole"></span>
+          </div>
+          <div class="role-head">
+            <div class="avatar" id="chapterAvatar"></div>
+            <div>
+              <h3 id="chapterSpeaker"></h3>
+              <div id="chapterNeed" class="muted"></div>
+            </div>
+          </div>
+          <div class="scene-box">
+            <span class="label">场景描写</span>
+            <div id="chapterScene"></div>
+          </div>
+          <div class="dialogue-box">
+            <span class="label">角色说话</span>
+            <div id="chapterDialogue"></div>
+          </div>
+          <div class="thought-box">
+            <span class="label">林夏的内心独白</span>
+            <div id="chapterThought"></div>
+          </div>
+          <h3>学生选择</h3>
+          <div class="choice-list" id="choiceList"></div>
+        </article>
+
+        <aside class="panel side-panel">
+          <h3>接待进度</h3>
+          <div class="progress-wrap">
+            <div class="stat-line"><span id="progressText"></span><span id="progressPercent"></span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <h3>隐藏变量状态</h3>
+          <div id="statsPanel"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="branchScreen" class="screen">
+      <div class="story-layout">
+        <article class="panel story-card">
+          <div class="branch-title-row">
+            <div>
+              <span class="tag" id="branchChapter"></span>
+              <h2 id="branchTitle" style="margin-top: 12px;"></h2>
+            </div>
+            <span class="branch-page-note" id="branchPageNote"></span>
+          </div>
+          <div class="chapter-meta">
+            <span class="tag" id="branchPlace"></span>
+            <span class="tag" id="branchChoice"></span>
+          </div>
+          <div class="role-head">
+            <div class="avatar" id="branchAvatar"></div>
+            <div>
+              <h3 id="branchSpeaker"></h3>
+              <div id="branchNeed" class="muted"></div>
+            </div>
+          </div>
+          <div class="scene-box">
+            <span class="label" id="branchLabel"></span>
+            <div id="branchText"></div>
+          </div>
+          <div class="thought-box">
+            <span class="label">林夏的短暂判断</span>
+            <div id="branchThought"></div>
+          </div>
+          <h3>支线选择</h3>
+          <div class="choice-list" id="branchChoiceList"></div>
+        </article>
+        <aside class="panel side-panel">
+          <h3>支线中的状态变化</h3>
+          <p>本次选择已经影响隐藏变量。支线结束后将显示教学提示和变量明细，再回到主线。</p>
+          <div id="branchStatsPanel"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="feedbackScreen" class="screen">
+      <div class="story-layout">
+        <article class="panel story-card">
+          <h2>选择反馈</h2>
+          <div class="feedback-box">
+            <span class="label">角色即时反应</span>
+            <div id="feedbackReaction"></div>
+          </div>
+          <div class="feedback-box">
+            <span class="label">后续叙事结果</span>
+            <div id="feedbackConsequence"></div>
+          </div>
+          <div class="thought-box">
+            <span class="label">教学提示</span>
+            <div id="feedbackTip"></div>
+          </div>
+          <div class="feedback-box" id="specialBox">
+            <span class="label">特殊后续反馈</span>
+            <div id="feedbackSpecial"></div>
+          </div>
+          <h3>变量变化</h3>
+          <div class="delta-list" id="deltaList"></div>
+          <div class="actions">
+            <button class="btn" onclick="nextChapter()">进入下一章</button>
+          </div>
+        </article>
+        <aside class="panel side-panel">
+          <h3>当前状态</h3>
+          <div id="feedbackStatsPanel"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="endingScreen" class="screen">
+      <div class="panel story-card">
+        <h2 id="endingTitle"></h2>
+        <p id="endingStory" class="lead"></p>
+        <div class="grid analysis-grid">
+          <div class="analysis-card">
+            <h3>总分与变量</h3>
+            <p><strong id="finalScore"></strong></p>
+            <div id="endingStatsPanel"></div>
+          </div>
+          <div class="analysis-card">
+            <h3>选择路径</h3>
+            <div class="path-list" id="pathList"></div>
+          </div>
+        </div>
+        <h3 style="margin-top: 20px;">职业能力分析</h3>
+        <div class="grid analysis-grid" id="abilityGrid"></div>
+        <h3 style="margin-top: 20px;">学习反思问题</h3>
+        <ol class="plain-list" id="reflectionList"></ol>
+        <div class="actions">
+          <button class="btn" onclick="restart()">重新开始</button>
+          <button class="btn secondary" onclick="copyRecord()">复制学习记录</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">学习记录已复制</div>
+
+  <script>
+    /*
+      修改故事的方法：
+      1. 在 chapters 数组中修改章节标题、场景、对话、内心独白和 choices。
+      2. 每个 choice 的 effects 会影响隐藏变量，必须至少写一个变量变化。
+      3. endingRules 和 buildAbilityAnalysis 控制最终结局与能力评价。
+    */
+
+    const variables = {
+      safety: "安全值",
+      satisfaction: "满意度",
+      trust: "信任值",
+      professionalism: "专业度",
+      pressure: "压力值"
+    };
+
+    const roles = [
+      { name: "林夏", color: "#386b58", identity: "中职旅游服务专业实习生", need: "从照流程办事成长为能主动协调问题的服务人员。", conflict: "熟悉书本流程，但真实接待容易紧张。" },
+      { name: "李老师", color: "#1f4e5f", identity: "研学团带队教师", need: "活动安全、有学习成果、时间不失控。", conflict: "天气变化让原计划难以执行。" },
+      { name: "小周", color: "#b88755", identity: "研学团学生游客", need: "活动有趣、有参与感，不想听空泛说教。", conflict: "下雨后觉得研学变得无聊。" },
+      { name: "王女士", color: "#8a5a44", identity: "亲子游客", need: "路线轻松、安全、孩子能听懂。", conflict: "雨天地面湿滑，孩子已经有些疲惫。" },
+      { name: "陈先生", color: "#9f3f36", identity: "高要求游客", need: "被尊重，问题被快速处理。", conflict: "对等待时间和路线调整非常敏感。" },
+      { name: "赵主管", color: "#4f6170", identity: "文旅中心主管", need: "现场有秩序，服务规范，实习生能复盘成长。", conflict: "客流压力下需要林夏参与协同分流。" }
+    ];
+
+    const chapters = [
+      {
+        id: "fog",
+        title: "第一章：计划被大雾打乱",
+        place: "游客中心大厅",
+        role: "李老师",
+        need: "关注学生安全、研学任务完成度和时间安排",
+        scene: "上午九点，研学大巴抵达海屿古城文旅中心。玻璃门外雾气压得很低，雨水顺着台阶往下流。大厅里散客也明显增加，咨询台前很快排起了队。",
+        dialogue: "李老师皱着眉问：“我们原来安排的是古城外线观察和任务打卡。现在这个天气，还能按原计划走吗？”",
+        thought: "林夏感觉手心发热。讲解词她很熟，可现在不是背稿，而是要判断风险、给出方案，还要让对方相信方案可行。",
+        choices: [
+          {
+            key: "A",
+            text: "为了不影响体验，建议按原计划继续户外路线。",
+            reaction: "李老师立刻追问：“地面这么滑，学生如果摔倒怎么办？”旁边几名学生也看向门外，表情有些犹豫。",
+            consequence: "队伍勉强准备出发，但门口拥堵加重，赵主管不得不临时叫停。李老师对林夏的安全判断产生怀疑。",
+            tip: "旅游服务中，体验不能凌驾于安全之上。遇到天气和客流变化，应先评估风险，再设计替代方案。",
+            special: "特殊反馈：本次选择触发“安全预警”。后续如果压力继续升高，结局更容易进入风险线。",
+            effects: { safety: -3, satisfaction: -1, trust: -2, professionalism: -2, pressure: 3 }
+          },
+          {
+            key: "B",
+            text: "直接宣布户外路线取消，让研学团在大厅等待。",
+            reaction: "李老师点了点头，但很快问：“那学生接下来做什么？我们今天的研学任务怎么完成？”",
+            consequence: "安全风险暂时降低，但学生停在大厅，失望情绪开始蔓延，散客排队也更拥挤。",
+            tip: "取消风险项目只是第一步。服务人员还要说明原因、安排替代活动，并管理等待秩序。",
+            special: "",
+            effects: { safety: 2, satisfaction: -2, trust: -1, professionalism: 0, pressure: 1 }
+          },
+          {
+            key: "C",
+            text: "说明天气风险，提出“室内展区任务 + 雨停后短路线补充体验 + 分组等候”的替代方案。",
+            reaction: "李老师明显松了一口气：“如果能保留研学任务，又能控制安全风险，这个方案可以讨论。”",
+            consequence: "研学团被分成两组，一组进入室内展区，一组在等候区领取任务卡。大厅秩序得到缓解。",
+            tip: "优秀服务表达通常包含三个部分：说明风险、提出方案、安排执行步骤。",
+            special: "特殊反馈：李老师信任提升，后续教师沟通更容易获得配合。",
+            effects: { safety: 3, satisfaction: 2, trust: 3, professionalism: 3, pressure: -2 }
+          }
+        ]
+      },
+      {
+        id: "student",
+        title: "第二章：学生游客的失望",
+        place: "室内展区入口",
+        role: "小周",
+        need: "希望活动有趣、有参与感",
+        scene: "第一组学生被临时带到室内展区入口。林夏刚把“雨天观察卡”发到前排，还没来得及说明任务规则。展柜灯光明亮，可学生们的兴奋感没有被点燃。小周背着包站在队伍边上，声音不小。",
+        dialogue: "小周说：“我们坐了这么久车，结果只能在室内待着，也太没意思了吧？”",
+        thought: "林夏听见后有点紧张。她明白，小周抱怨的不是“室内”本身，而是觉得原本期待的研学变成了被安排等待。她需要先接住情绪，再把观察卡变成有参与感的任务。",
+        choices: [
+          {
+            key: "A",
+            text: "告诉小周“天气原因没有办法，大家要服从安排”。",
+            reaction: "小周撇了撇嘴：“又是服从安排，那我们自己看不也一样？”",
+            consequence: "学生安静了一会儿，但参与度下降。李老师开始担心室内任务会变成被动参观。",
+            tip: "秩序提醒有必要，但不能只靠命令。学生游客需要被看见情绪，也需要新的参与理由。",
+            special: "",
+            effects: { safety: 1, satisfaction: -2, trust: -1, professionalism: -1, pressure: 1 }
+          },
+          {
+            key: "B",
+            text: "先承认失望，再把室内任务设计成“寻找古城线索”的小挑战。",
+            reaction: "小周抬起头：“线索？是要找什么？”其他学生也凑过来听规则。",
+            consequence: "林夏把展区任务改成三条线索挑战：找一件防潮建筑构件、记录一条商贸路线、拍下一处安全提示。学生开始主动移动和讨论。",
+            tip: "先共情，再重构意义。把限制转化为可参与任务，能提升学习动机和现场秩序。",
+            special: "特殊反馈：学生参与感提升，研学成果质量提高。",
+            effects: { safety: 1, satisfaction: 3, trust: 2, professionalism: 3, pressure: -2 }
+          },
+          {
+            key: "C",
+            text: "说“如果你觉得没意思，可以先坐着休息”。",
+            reaction: "小周真的坐下了，旁边两名同学也跟着停下来。李老师的表情变得严肃。",
+            consequence: "小组任务被打断，其他学生也开始议论。林夏意识到一句随口回应可能让团队管理变得更困难。",
+            tip: "服务语言会塑造行为。面对抱怨时，应引导而不是放任情绪扩散。",
+            special: "特殊反馈：研学团凝聚度下降。",
+            effects: { safety: 0, satisfaction: -3, trust: -2, professionalism: -2, pressure: 2 }
+          }
+        ]
+      },
+      {
+        id: "teacher",
+        title: "第三章：带队教师的焦虑",
+        place: "研学任务桌",
+        role: "李老师",
+        need: "希望活动能形成学习成果",
+        scene: "经过刚才的沟通，学生们陆续拿着雨天观察卡进入展区：有的小组已经开始找线索，有的还需要老师提醒。李老师仍然不断看时间表，原定户外观察点少了两个，研学成果记录单也没有按计划发下去。",
+        dialogue: "李老师问：“今天的活动还能形成学习成果吗？我不能让学生只是来避雨。”",
+        thought: "林夏突然明白，李老师要的不只是顺利接待，而是课堂目标能够被保留下来。",
+        choices: [
+          {
+            key: "A",
+            text: "只说“我们会尽量安排，请您放心”。",
+            reaction: "李老师礼貌地点头，却继续翻看原来的研学方案。",
+            consequence: "这句话缓和了语气，但没有解决课程目标。李老师仍需要自己补充很多安排。",
+            tip: "“请放心”不能替代具体方案。职业表达要让对方知道下一步做什么、结果如何记录。",
+            special: "",
+            effects: { satisfaction: 0, trust: -1, professionalism: -1, pressure: 1 }
+          },
+          {
+            key: "B",
+            text: "说明可以把原路线目标转化为三个室内学习任务，并提供成果记录单。",
+            reaction: "李老师接过记录单：“这样我回校也能组织展示，学生今天的成果就有依据了。”",
+            consequence: "林夏把户外观察改为“建筑防雨智慧、古城商贸线索、游客服务观察”三项任务，研学活动重新有了结构。",
+            tip: "旅游服务可以支持教育目标。好的替代方案要对应原目标，而不只是换一个地点。",
+            special: "特殊反馈：教师端信任明显提升。",
+            effects: { safety: 1, satisfaction: 2, trust: 3, professionalism: 3, pressure: -2 }
+          },
+          {
+            key: "C",
+            text: "解释这是不可抗力，建议老师回校后自己补充。",
+            reaction: "李老师沉默了几秒：“我理解天气原因，但我们来到这里，是希望现场也能支持学习。”",
+            consequence: "林夏把责任推回给带队教师，双方协作变弱，后续调整也更难沟通。",
+            tip: "不可抗力可以解释原因，但不能成为停止服务的理由。服务人员仍需提出可执行补救。",
+            special: "",
+            effects: { satisfaction: -2, trust: -3, professionalism: -2, pressure: 2 }
+          }
+        ]
+      },
+      {
+        id: "family",
+        title: "第四章：亲子游客的求助",
+        place: "休息区",
+        role: "王女士",
+        need: "希望获得安全、轻松、孩子能理解的路线建议",
+        scene: "午前客流继续增加。王女士牵着孩子走到咨询台，孩子的鞋边沾了雨水，靠在她身上不太想走。",
+        dialogue: "王女士说：“孩子有点累，外面又湿滑。我们还能参观吗？有没有安全一点、不要太赶的路线？”",
+        thought: "林夏看见孩子揉眼睛，意识到亲子游客需要的不是信息越多越好，而是清楚、轻松、能执行。",
+        choices: [
+          {
+            key: "A",
+            text: "给她一张地图，让她自己选择路线。",
+            reaction: "王女士接过地图，却看着密密麻麻的点位皱起眉：“我还是不知道哪条更适合孩子。”",
+            consequence: "咨询时间没有真正缩短。王女士继续追问，后面排队游客开始催促。",
+            tip: "信息提供不是差异化服务。面对明确需求，要帮助游客筛选，而不是把选择压力全部交给游客。",
+            special: "",
+            effects: { satisfaction: -1, trust: -1, professionalism: -1, pressure: 1 }
+          },
+          {
+            key: "B",
+            text: "推荐完整路线，并强调“既然来了就尽量看完”。",
+            reaction: "孩子小声说：“我不想走那么久。”王女士也显得更担心。",
+            consequence: "完整路线看似热情，但忽视了体力和安全。王女士最终只走了一小段，体验并不理想。",
+            tip: "服务建议要匹配游客状态。不是越完整越专业，适合才是关键。",
+            special: "特殊反馈：亲子游客安全感下降。",
+            effects: { safety: -2, satisfaction: -2, trust: -1, professionalism: -1, pressure: 2 }
+          },
+          {
+            key: "C",
+            text: "推荐短时、安全、停留点清楚的亲子路线，并用孩子听得懂的话解释看点。",
+            reaction: "孩子听到“找会排水的小石兽”时眼睛亮了一下，王女士也笑着说：“这个我们可以试试。”",
+            consequence: "林夏推荐了二十分钟短路线：休息区、排水构件展台、互动拓印桌和出口服务台，避开湿滑台阶。",
+            tip: "儿童友好表达要具体、形象、可完成。亲子服务尤其要兼顾安全、节奏和理解难度。",
+            special: "特殊反馈：王女士主动向后面的游客推荐林夏的路线。",
+            effects: { safety: 3, satisfaction: 3, trust: 2, professionalism: 2, pressure: -1 }
+          }
+        ]
+      },
+      {
+        id: "complaint",
+        title: "第五章：投诉即将升级",
+        place: "投诉接待台",
+        role: "陈先生",
+        need: "希望被尊重，问题被快速处理",
+        scene: "下午一点，雨势没有完全停。陈先生排队咨询后发现部分外线关闭，语气一下子变硬。他拿起手机，屏幕已经停在社交平台发布页面。",
+        dialogue: "陈先生说：“你们安排太乱了，我要发到网上，让大家看看。”",
+        thought: "林夏心跳很快。她知道这不是简单解释能解决的，必须先让对方感觉自己被认真对待。",
+        choices: [
+          {
+            key: "A",
+            text: "先表达理解和歉意，确认具体不满，再提供明确处理方案。",
+            reaction: "陈先生放慢语速：“我最不满的是排了这么久，没人告诉我到底还能看什么。”",
+            consequence: "林夏确认其等待时间和路线需求后，提供快速咨询卡、可开放点位清单和二十分钟精华线。陈先生暂时收起手机。",
+            tip: "投诉处理顺序通常是：接住情绪、确认问题、给出方案、说明跟进。先争辩责任会加剧冲突。",
+            special: "特殊反馈：负面评价风险下降。",
+            effects: { safety: 1, satisfaction: 3, trust: 2, professionalism: 3, pressure: -3 }
+          },
+          {
+            key: "B",
+            text: "解释“今天人多又下雨，这不是我们的责任”。",
+            reaction: "陈先生立刻提高音量：“那游客的时间就不是时间吗？”",
+            consequence: "周围游客开始看过来，投诉有升级趋势。赵主管注意到现场气氛变紧。",
+            tip: "解释原因不等于解决问题。面对投诉，过早强调免责会让游客感到被推开。",
+            special: "特殊反馈：投诉升级，现场压力明显增加。",
+            effects: { satisfaction: -3, trust: -2, professionalism: -2, pressure: 4 }
+          },
+          {
+            key: "C",
+            text: "告诉他“投诉可以去前台登记，我这里处理不了”。",
+            reaction: "陈先生冷笑：“那我就写你们互相推。”",
+            consequence: "游客感觉被转移，负面情绪扩大。前台排队也被投诉登记占用，其他咨询效率下降。",
+            tip: "转交问题前要先承担首问责任。即使需要协助，也应说明自己会如何跟进。",
+            special: "",
+            effects: { satisfaction: -3, trust: -3, professionalism: -3, pressure: 3 }
+          }
+        ]
+      },
+      {
+        id: "coordination",
+        title: "第六章：临时协同任务",
+        place: "游客中心动线口",
+        role: "赵主管",
+        need: "保持现场秩序并让林夏参与协同分流",
+        scene: "下午两点，雨变小，部分游客想立刻去外线入口，研学团也准备换组。大厅通道出现交叉拥堵，赵主管快步走来。",
+        dialogue: "赵主管说：“林夏，现在需要你协助分流。研学团、亲子游客、散客都在这里，你先判断怎么安排。”",
+        thought: "林夏深吸一口气。她不能只盯着最响亮的声音，而要看风险、人数、路线和现场资源。",
+        choices: [
+          {
+            key: "A",
+            text: "先处理声音最大的陈先生，其他游客继续等待。",
+            reaction: "陈先生得到回应后安静一些，但研学团队伍堵住入口，王女士带孩子被挤到通道边。",
+            consequence: "单点矛盾暂时缓解，整体秩序却更乱。赵主管提醒林夏要看全场，而不是只看一个人。",
+            tip: "服务现场要区分“声音最大”和“风险最高”。优先级应综合安全、人数和影响范围。",
+            special: "",
+            effects: { safety: -2, satisfaction: -1, trust: -1, professionalism: -1, pressure: 2 }
+          },
+          {
+            key: "B",
+            text: "先按游客类型和风险程度分流，安排研学团进室内任务区，亲子游客走短路线，散客按等候区引导。",
+            reaction: "赵主管点头：“先稳住大队伍和高风险人群，再处理个别诉求，这个顺序对。”",
+            consequence: "林夏用三句话完成引导：研学团右侧进入任务区，亲子游客从防滑通道走短路线，散客领取开放点位卡后分批咨询。大厅恢复流动。",
+            tip: "多方协调要有优先顺序和清晰指令。短句、方向、对象、动作要明确。",
+            special: "特殊反馈：林夏第一次主动完成现场协同。",
+            effects: { safety: 3, satisfaction: 2, trust: 3, professionalism: 3, pressure: -2 }
+          },
+          {
+            key: "C",
+            text: "先去找主管汇报，自己不做任何现场处理。",
+            reaction: "赵主管说：“汇报重要，但现在你已经在现场，需要先做基础引导。”",
+            consequence: "林夏离开咨询点后，游客短时间内无人引导，拥堵持续扩大。",
+            tip: "实习生遇到复杂情况可以请求支持，但不能放弃自己岗位上的即时责任。",
+            special: "特殊反馈：现场协同评价下降。",
+            effects: { safety: -2, satisfaction: -2, trust: -2, professionalism: -2, pressure: 3 }
+          }
+        ]
+      },
+      {
+        id: "review",
+        title: "第七章：下班前的复盘",
+        place: "主管办公室",
+        role: "赵主管",
+        need: "希望林夏能复盘原因、处理方式和改进方向",
+        scene: "傍晚，游客中心终于安静下来。窗外雾气变薄，林夏把任务卡、临时路线图和游客反馈表放在桌上。",
+        dialogue: "赵主管说：“今天是你第一次独立参与大型接待。你复盘一下：问题在哪里，你怎么处理，接下来怎么改？”",
+        thought: "林夏想起早上的慌乱，也想起学生开始找线索时的笑声。她知道复盘不是为自己辩解，而是把经验变成能力。",
+        choices: [
+          {
+            key: "A",
+            text: "主要说今天天气不好，所以问题很多。",
+            reaction: "赵主管说：“天气是原因之一，但职业复盘不能停在外部原因。”",
+            consequence: "林夏说明了困难，却没有充分分析游客需求和自己的处理策略，成长线不够清晰。",
+            tip: "复盘要从可改进处入手。只强调客观困难，难以形成下一次行动方案。",
+            special: "",
+            effects: { trust: -1, professionalism: -2, pressure: 1 }
+          },
+          {
+            key: "B",
+            text: "按照“突发问题—游客需求—处理策略—结果反馈—改进方向”进行复盘。",
+            reaction: "赵主管认真听完：“你已经能把服务现场拆成问题、对象、方案和结果，这是岗位意识的开始。”",
+            consequence: "林夏总结出三条改进：提前准备雨天替代路线、把安抚语和方案绑定、用分流卡减少重复解释。",
+            tip: "职业反思能力不是简单说感受，而是能把经验整理为可迁移的方法。",
+            special: "特殊反馈：主角成长线完成度提升。",
+            effects: { satisfaction: 1, trust: 2, professionalism: 4, pressure: -2 }
+          },
+          {
+            key: "C",
+            text: "强调自己一直很忙，希望主管认可自己的辛苦。",
+            reaction: "赵主管语气温和：“辛苦我看到了，但服务岗位最终要看问题有没有被解决。”",
+            consequence: "林夏获得了情绪安慰，但没有真正形成改进方案。赵主管建议她继续训练情境判断。",
+            tip: "职业表达既要呈现努力，更要呈现结果、证据和下一步。",
+            special: "",
+            effects: { satisfaction: 0, trust: -1, professionalism: -2, pressure: 1 }
+          }
+        ]
+      }
+    ];
+
+    const reflections = [
+      "我在哪个情节中最容易忽视游客的真实需求？",
+      "我的选择是否兼顾了安全、体验和效率？",
+      "我有没有先安抚情绪，再提出解决方案？",
+      "如果重新经历这一天，我会在哪个节点改变选择？",
+      "这个故事说明旅游服务岗位最需要哪些能力？"
+    ];
+
+    let state = createInitialState();
+
+    function createInitialState() {
+      return {
+        chapterIndex: 0,
+        branchPageIndex: 0,
+        stats: { safety: 0, satisfaction: 0, trust: 0, professionalism: 0, pressure: 0 },
+        path: [],
+        branchPath: [],
+        lastChoice: null
+      };
+    }
+
+    function showScreen(id, tagText) {
+      document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.getElementById("screenTag").textContent = tagText;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showHome() {
+      showScreen("homeScreen", "课堂展示");
+    }
+
+    function showRoles() {
+      renderRoles();
+      showScreen("rolesScreen", "角色关系");
+    }
+
+    function startStory() {
+      state = createInitialState();
+      renderChapter();
+      showScreen("storyScreen", "接待进行中");
+    }
+
+    function restart() {
+      startStory();
+    }
+
+    function renderRoles() {
+      const grid = document.getElementById("roleGrid");
+      grid.innerHTML = roles.map(role => `
+        <article class="panel role-card">
+          <div class="role-head">
+            <div class="avatar" style="background:${role.color}">${role.name}</div>
+            <div>
+              <h3>${role.name}</h3>
+              <span class="tag">${role.identity}</span>
+            </div>
+          </div>
+          <p><strong>核心需求：</strong>${role.need}</p>
+          <p><strong>可能冲突：</strong>${role.conflict}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderChapter() {
+      const chapter = chapters[state.chapterIndex];
+      const role = roles.find(item => item.name === chapter.role) || roles[0];
+      document.getElementById("chapterTitle").textContent = chapter.title;
+      document.getElementById("chapterPlace").textContent = chapter.place;
+      document.getElementById("chapterRole").textContent = `互动角色：${chapter.role}`;
+      document.getElementById("chapterAvatar").textContent = chapter.role;
+      document.getElementById("chapterAvatar").style.background = role.color;
+      document.getElementById("chapterSpeaker").textContent = chapter.role;
+      document.getElementById("chapterNeed").textContent = chapter.need;
+      document.getElementById("chapterScene").textContent = chapter.scene;
+      document.getElementById("chapterDialogue").textContent = chapter.dialogue;
+      document.getElementById("chapterThought").textContent = chapter.thought;
+
+      const choiceList = document.getElementById("choiceList");
+      choiceList.innerHTML = chapter.choices.map((choice, index) => `
+        <button class="choice" onclick="selectChoice(${index})">
+          <strong>${choice.key}.</strong>${choice.text}
+        </button>
+      `).join("");
+
+      renderProgress();
+      renderStats("statsPanel");
+    }
+
+    function selectChoice(choiceIndex) {
+      const chapter = chapters[state.chapterIndex];
+      const choice = chapter.choices[choiceIndex];
+      applyEffects(choice.effects);
+      state.lastChoice = choice;
+      state.path.push({
+        chapter: chapter.title,
+        place: chapter.place,
+        role: chapter.role,
+        key: choice.key,
+        text: choice.text,
+        effects: choice.effects
+      });
+      state.branchPageIndex = 0;
+      renderBranchPage();
+      showScreen("branchScreen", "支线展开");
+    }
+
+    function applyEffects(effects) {
+      Object.keys(effects).forEach(key => {
+        state.stats[key] += effects[key];
+      });
+    }
+
+    const branchLibrary = {
+      fog_A: [
+        {
+          title: "支线一：门口的湿滑台阶",
+          label: "安全冲突",
+          text: "林夏刚建议继续户外路线，队伍前排的学生已经撑开伞往门口挤。台阶边的警示牌被雨水打湿，李老师回头看她，等待一个更明确的安全说明。",
+          thought: "林夏意识到，自己刚才只顾着保留体验，却没有把风险说清楚。",
+          options: [
+            { key: "1", text: "立刻补充安全提醒，请学生退回黄线内等待重新确认路线。", result: "队伍停了下来，虽然有学生小声抱怨，但门口拥堵暂时缓解。", effects: { safety: 2, trust: 1, pressure: -1 } },
+            { key: "2", text: "让前排学生先慢慢走出去，自己再观察雨势。", result: "几名学生在门口犹豫，队伍被堵住，李老师的担心更明显。", effects: { safety: -2, trust: -1, pressure: 2 } }
+          ]
+        },
+        {
+          title: "支线二：主管的临时叫停",
+          label: "补救选择",
+          text: "赵主管从咨询台旁走来，低声提醒：“户外点位还没重新确认开放，你现在要给老师一个补救说法。”",
+          thought: "林夏知道，承认判断不足比继续硬撑更专业。",
+          options: [
+            { key: "1", text: "向李老师说明刚才判断不充分，并提出先转入室内避雨点。", result: "李老师接受了调整，但提醒林夏后续必须提前说明风险依据。", effects: { safety: 2, professionalism: 1, trust: 1 } },
+            { key: "2", text: "解释自己是为了保证研学体验，希望老师理解。", result: "李老师没有继续争辩，但对林夏的风险意识仍不放心。", effects: { professionalism: -1, trust: -1, pressure: 1 } }
+          ]
+        }
+      ],
+      fog_B: [
+        {
+          title: "支线一：大厅里的等待声",
+          label: "等待管理",
+          text: "户外路线取消后，学生和散客都挤在大厅。小周靠着柱子说“那我们来干嘛”，李老师也看向空着的等候区。",
+          thought: "林夏发现，安全处理到了，但等待本身也需要被设计。",
+          options: [
+            { key: "1", text: "把研学团带到侧边等候区，先发放临时任务卡。", result: "学生有了可做的事，大厅通道让出了一部分空间。", effects: { satisfaction: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "请大家原地等通知，自己先去问主管还有什么安排。", result: "等待没有边界，学生和散客继续混在一起，现场噪声上升。", effects: { satisfaction: -1, pressure: 2 } }
+          ]
+        },
+        {
+          title: "支线二：李老师追问时间表",
+          label: "信息补全",
+          text: "李老师问：“大概等多久？如果一直下雨，我们下午怎么安排？”林夏手里的原计划已经不适用。",
+          thought: "她需要给出一个临时但可靠的时间框架。",
+          options: [
+            { key: "1", text: "说明每二十分钟更新一次天气和点位开放情况。", result: "李老师知道了等待节奏，也方便管理学生情绪。", effects: { trust: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "告诉老师“有消息会通知”，不承诺具体更新时间。", result: "李老师只能自己安抚学生，对文旅中心的组织感评价下降。", effects: { trust: -1, professionalism: -1, pressure: 1 } }
+          ]
+        }
+      ],
+      fog_C: [
+        {
+          title: "支线一：替代方案落地",
+          label: "方案执行",
+          text: "李老师认可替代方案后，学生还站在入口。林夏需要把“室内任务、短路线、分组等候”变成马上能执行的动作。",
+          thought: "好方案不能停在口头，现场要听得懂、走得动。",
+          options: [
+            { key: "1", text: "用三色贴纸分组，并请李老师协助点名。", result: "研学团迅速分成两组，学生知道自己先去哪一个区域。", effects: { safety: 1, trust: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "把方案再完整解释一遍，希望大家自然理解。", result: "解释很详细，但学生仍在问自己属于哪一组。", effects: { professionalism: 0, satisfaction: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：雨停后的补充体验",
+          label: "预期管理",
+          text: "有学生听到“雨停后短路线”后开始期待外出。窗外雨势仍不稳定，李老师担心学生过早兴奋。",
+          thought: "林夏需要保留期待，同时避免承诺过度。",
+          options: [
+            { key: "1", text: "说明短路线以安全开放为前提，并先公布室内任务完成标准。", result: "学生把注意力转回室内任务，对外出也有了合理预期。", effects: { safety: 1, satisfaction: 1, professionalism: 1 } },
+            { key: "2", text: "鼓励大家快点完成室内任务，争取马上出去。", result: "学生完成任务变急，李老师提醒不要把安全说得太轻。", effects: { safety: -1, pressure: 1 } }
+          ]
+        }
+      ],
+      student_A: [
+        {
+          title: "支线一：一句“服从安排”之后",
+          label: "情绪回弹",
+          text: "小周不再顶嘴，却把刚拿到的雨天观察卡翻来翻去。旁边同学也跟着沉默，队伍停在展区入口，没有人真正开始看展品。",
+          thought: "林夏察觉到，表面安静不代表真正参与。她刚才稳住了秩序，却还没有给学生一个愿意行动的理由。",
+          options: [
+            { key: "1", text: "补一句：“我知道你们期待户外，我们先用十分钟把这张卡做成一个小挑战。”", result: "小周抬头看了她一眼，至少愿意听听观察卡要怎么用。", effects: { satisfaction: 1, trust: 1, pressure: -1 } },
+            { key: "2", text: "继续强调先保持安静，等全部同学进场后再统一说明。", result: "队伍更安静了，但等待时间继续拉长，学生把观察卡当成普通作业。", effects: { professionalism: 0, satisfaction: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：观察卡第一栏",
+          label: "学习参与",
+          text: "队伍终于开始往展区里移动，但学生们对观察卡第一栏“雨天服务观察点”仍然不太明白。有人低头等提示，有人只写了“下雨”。李老师轻声问林夏：“能不能先示范一个，让他们知道怎么观察？”",
+          thought: "林夏意识到，刚才无论是补救挑战还是继续等待，最终都要落到一个清楚的第一步。学生不是不愿意写，而是不知道怎样才算有效观察。",
+          options: [
+            { key: "1", text: "拿墙边“雨天防滑提示”做示范：观察点、服务作用、游客感受各写一句。", result: "学生知道第一栏不是抄展品名，而是观察服务细节。小周也开始找下一个提示牌。", effects: { satisfaction: 1, trust: 1, professionalism: 1 } },
+            { key: "2", text: "让学生先自由填写，等收卡时再统一纠正格式。", result: "学生开始动笔，但答案很散，李老师需要提醒他们把观察和研学目标联系起来。", effects: { trust: -1, professionalism: -1 } }
+          ]
+        }
+      ],
+      student_B: [
+        {
+          title: "支线一：古城线索挑战",
+          label: "参与设计",
+          text: "林夏把雨天观察卡翻到背面，临时画了三个小图标：屋檐、水槽、路线箭头。小周问：“找到这些有什么用？”几名学生已经凑近看规则。",
+          thought: "参与感需要规则，也需要一个能完成的小目标。",
+          options: [
+            { key: "1", text: "说明三条线索分别对应“防雨、安全、古城生活”，每组最后用一句话说明发现。", result: "学生知道不是随便参观，李老师也能看到学习成果的雏形。", effects: { satisfaction: 1, trust: 1, professionalism: 1 } },
+            { key: "2", text: "告诉学生先找自己觉得有意思的点，最后拍照发给老师。", result: "气氛轻松了，但任务目标变散，后面很难整理成研学成果。", effects: { satisfaction: 1, professionalism: -1 } }
+          ]
+        },
+        {
+          title: "支线二：第一条线索被找到",
+          label: "秩序维护",
+          text: "小周很快在排水构件展柜前找到第一条线索，兴奋地喊：“这个就是防雨的吧！”几名学生一起围上来，有人挤到玻璃边。",
+          thought: "活动有趣之后，秩序也要跟上。",
+          options: [
+            { key: "1", text: "规定每组派一名代表靠近展柜，其他人后退半步观察。", result: "展柜前空间让出来，学生仍保持讨论热度。", effects: { safety: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "趁大家兴奋，马上让他们继续找第二条线索。", result: "热闹持续，但展柜前越来越挤，李老师提醒注意安全距离。", effects: { safety: -1, pressure: 1 } }
+          ]
+        }
+      ],
+      student_C: [
+        {
+          title: "支线一：坐下的连锁反应",
+          label: "团队松散",
+          text: "小周坐到展区入口的长椅上，两名同学也跟着靠到墙边。雨天观察卡被放在膝盖上，没人再看林夏手里的路线提示。",
+          thought: "林夏意识到，允许短暂休息可以，但如果没有重新进入任务的入口，队伍会慢慢散掉。",
+          options: [
+            { key: "1", text: "走到小周身边，给他一个坐着也能完成的任务：圈出观察卡上最想找的一项。", result: "小周没有立刻站起来，但开始看观察卡，旁边同学也跟着讨论选哪一项。", effects: { satisfaction: 1, trust: 1, pressure: -1 } },
+            { key: "2", text: "默认他们先休息，自己带愿意参观的学生进入展区。", result: "队伍分成两拨，李老师需要额外维持纪律。", effects: { trust: -1, satisfaction: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：老师的目光",
+          label: "课堂目标",
+          text: "李老师看见坐下的学生开始增多，低声提醒：“他们不是不能休息，但今天的研学任务不能散。能不能让休息也和任务连上？”",
+          thought: "林夏需要把学生重新带回任务，而不是让老师独自收拾局面。",
+          options: [
+            { key: "1", text: "设置“休息后一分钟分享”，让坐下的学生先说出自己圈选的观察项。", result: "休息被纳入任务，学生不再完全脱离活动。", effects: { professionalism: 1, trust: 1 } },
+            { key: "2", text: "请李老师直接点名，自己继续带前排学生。", result: "点名有效但气氛变硬，学生对林夏的亲近感下降。", effects: { satisfaction: -1, trust: -1 } }
+          ]
+        }
+      ],
+      teacher_A: [
+        {
+          title: "支线一：空泛的放心",
+          label: "方案追问",
+          text: "李老师听到“请放心”后没有追问，却拿出手机查看回校后的课程安排。林夏发现这句话没有解决老师真正担心的问题。",
+          thought: "她需要把安慰补成方案。",
+          options: [
+            { key: "1", text: "补充说明今天至少能形成三项记录成果。", result: "李老师重新看向她，愿意听具体任务如何对应课程目标。", effects: { trust: 1, professionalism: 1 } },
+            { key: "2", text: "继续强调中心会尽力安排，请老师配合。", result: "李老师礼貌回应，但仍不清楚学生最后能交出什么成果。", effects: { trust: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：成果记录怎么补",
+          label: "教学支持",
+          text: "学生开始询问任务卡怎么填。原本的户外观察栏目不适合室内展区，李老师看向林夏。",
+          thought: "如果表格不改，学生会把室内活动当成临时参观。",
+          options: [
+            { key: "1", text: "把记录栏临时改成“观察对象、发现、服务启示”。", result: "任务卡变得可填写，研学成果有了结构。", effects: { professionalism: 1, trust: 1, satisfaction: 1 } },
+            { key: "2", text: "让学生把室内看到的内容写进原户外栏目。", result: "学生填写时不断问对应哪一栏，李老师需要反复解释。", effects: { professionalism: -1, pressure: 1 } }
+          ]
+        }
+      ],
+      teacher_B: [
+        {
+          title: "支线一：三项室内学习任务",
+          label: "课程转化",
+          text: "林夏提出三项室内任务后，李老师问：“能不能和我们原来的研学目标一一对应？”",
+          thought: "她不能只给活动名称，还要说明学习价值。",
+          options: [
+            { key: "1", text: "把每项任务对应到安全观察、文化理解和服务体验。", result: "李老师确认这能支撑课堂展示，开始协助分组。", effects: { trust: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "说明室内任务也很丰富，让学生先体验再说。", result: "老师愿意尝试，但对成果是否够用仍有疑虑。", effects: { satisfaction: 0, trust: -1 } }
+          ]
+        },
+        {
+          title: "支线二：成果记录单发放",
+          label: "执行细节",
+          text: "记录单打印数量有限，后排学生还没有拿到。小周举手问：“我们组没有纸怎么办？”",
+          thought: "方案落地时，材料和分工也会影响体验。",
+          options: [
+            { key: "1", text: "改为每组一张记录单，组员分工记录和拍照。", result: "材料不足被转化成小组协作，任务继续推进。", effects: { satisfaction: 1, professionalism: 1 } },
+            { key: "2", text: "让没拿到纸的学生先等下一批打印。", result: "后排学生开始闲聊，参与节奏被打断。", effects: { satisfaction: -1, pressure: 1 } }
+          ]
+        }
+      ],
+      teacher_C: [
+        {
+          title: "支线一：把责任推回学校",
+          label: "协作降温",
+          text: "李老师听到“回校后补充”后收起方案表。她没有发火，但明显开始独自安排学生。",
+          thought: "林夏意识到，服务关系正在变成各管各的。",
+          options: [
+            { key: "1", text: "及时补救：“我可以先帮您整理今天可完成的现场观察点。”", result: "李老师停下动作，愿意重新听林夏能提供什么支持。", effects: { trust: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "保持原说法，强调天气确实无法控制。", result: "老师不再追问，但后续协作意愿明显降低。", effects: { trust: -1, professionalism: -1 } }
+          ]
+        },
+        {
+          title: "支线二：学生问今天算不算研学",
+          label: "意义修复",
+          text: "小周问：“老师，那今天是不是就不算研学了？”李老师没有马上回答，林夏也听见了。",
+          thought: "一句回答可能影响学生对活动的整体判断。",
+          options: [
+            { key: "1", text: "说明研学不只在户外，今天可以观察雨天服务如何调整。", result: "学生对活动意义有了新的理解，老师的表情缓和一些。", effects: { satisfaction: 1, trust: 1 } },
+            { key: "2", text: "不插话，让李老师自己回答学生。", result: "林夏避免了越界，但也错过了支持研学目标的机会。", effects: { professionalism: -1, trust: -1 } }
+          ]
+        }
+      ],
+      family_A: [
+        {
+          title: "支线一：地图上的密密麻麻",
+          label: "信息负担",
+          text: "王女士低头看地图，孩子拉着她的袖子问：“妈妈，我们要走很远吗？”队伍后面又来了两位咨询游客。",
+          thought: "林夏发现，给地图并没有真正减少对方的不确定。",
+          options: [
+            { key: "1", text: "用笔圈出最近的三个安全停留点，并标出出口方向。", result: "王女士终于看懂了路线，孩子也知道不会走太久。", effects: { satisfaction: 1, trust: 1, professionalism: 1 } },
+            { key: "2", text: "提醒她地图背面有说明，可以边走边看。", result: "王女士仍然迟疑，后面排队游客开始显得不耐烦。", effects: { satisfaction: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：孩子听不懂展区名称",
+          label: "儿童表达",
+          text: "地图上写着“古城排水系统展段”，孩子问：“这是什么？”王女士看向林夏，希望她简单解释。",
+          thought: "专业名称需要翻译成孩子听得懂的话。",
+          options: [
+            { key: "1", text: "说“就是古城下雨时怎么把水送走的小机关”。", result: "孩子点点头，开始愿意去找这个“小机关”。", effects: { satisfaction: 1, trust: 1 } },
+            { key: "2", text: "照着地图名称完整读一遍，保持正式表达。", result: "孩子还是没懂，王女士只好自己再解释。", effects: { professionalism: -1, satisfaction: -1 } }
+          ]
+        }
+      ],
+      family_B: [
+        {
+          title: "支线一：完整路线的压力",
+          label: "体力风险",
+          text: "王女士听到完整路线后低头看孩子。孩子靠在她身上，鞋底还有雨水。前方台阶旁贴着“雨天慢行”的提示。",
+          thought: "林夏开始怀疑，完整推荐并不等于负责。",
+          options: [
+            { key: "1", text: "主动改口，建议先走半程无台阶路线，体力允许再补充。", result: "王女士接受了调整，孩子也不再紧张。", effects: { safety: 2, satisfaction: 1, trust: 1 } },
+            { key: "2", text: "继续强调完整路线内容最丰富，建议坚持看完。", result: "王女士勉强点头，但明显在担心孩子体力。", effects: { safety: -1, satisfaction: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：湿滑转角",
+          label: "路线修正",
+          text: "刚走到转角，保洁员正在处理一小片积水。王女士停住脚步，孩子也往后缩了缩。",
+          thought: "路线建议必须根据现场即时变化调整。",
+          options: [
+            { key: "1", text: "立刻改走旁边的防滑通道，并说明会少看一个点位。", result: "王女士感到被照顾，少看一个点位也能接受。", effects: { safety: 2, trust: 1, professionalism: 1 } },
+            { key: "2", text: "提醒他们小心一点，继续按原路线走。", result: "王女士一路牵紧孩子，参观心情受到影响。", effects: { safety: -1, satisfaction: -1 } }
+          ]
+        }
+      ],
+      family_C: [
+        {
+          title: "支线一：短路线说明",
+          label: "亲子友好",
+          text: "林夏给出二十分钟短路线后，孩子问：“我可以盖章吗？”王女士也关心哪里能休息。",
+          thought: "亲子路线不仅要短，还要有节奏感和小奖励。",
+          options: [
+            { key: "1", text: "把路线说成“找机关、盖拓印、到出口休息”的三步。", result: "孩子能记住顺序，王女士也知道每一步在哪里停。", effects: { satisfaction: 1, trust: 1, professionalism: 1 } },
+            { key: "2", text: "只告诉王女士路线名称，让她按指示牌走。", result: "成人能理解，但孩子的兴趣没有被调动起来。", effects: { satisfaction: -1 } }
+          ]
+        },
+        {
+          title: "支线二：后方游客借听",
+          label: "服务扩散",
+          text: "后面一位带孩子的游客也凑近听，问能不能走同样路线。咨询台前的人开始变多。",
+          thought: "一个好建议可以变成公共引导，减少重复咨询。",
+          options: [
+            { key: "1", text: "把亲子短路线写在小白板上，提醒适合雨天和低龄儿童。", result: "几组亲子游客直接按白板路线出发，咨询压力下降。", effects: { satisfaction: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "逐个重复讲解，保证每位游客都听得详细。", result: "服务很耐心，但队伍移动变慢，后排游客等待更久。", effects: { trust: 1, pressure: 1 } }
+          ]
+        }
+      ],
+      complaint_A: [
+        {
+          title: "支线一：确认具体不满",
+          label: "投诉降温",
+          text: "陈先生收起一点怒气，说最不满的是“排了半天没人说清楚还能看什么”。旁边游客也在听。",
+          thought: "林夏要把投诉从情绪拉回具体问题。",
+          options: [
+            { key: "1", text: "复述他的核心不满，并承诺两分钟内给出开放点位清单。", result: "陈先生点头，愿意先听方案，围观游客也安静下来。", effects: { satisfaction: 1, trust: 1, pressure: -1 } },
+            { key: "2", text: "先说明工作人员一直很忙，希望他体谅。", result: "陈先生又皱眉，觉得自己的问题没有被优先处理。", effects: { satisfaction: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：给出处理方案",
+          label: "方案兑现",
+          text: "林夏拿到开放点位清单，但精华线和普通线的入口不同。陈先生问：“我现在到底往哪走？”",
+          thought: "投诉处理的最后一步，是让游客能立刻行动。",
+          options: [
+            { key: "1", text: "在清单上圈出精华线入口，并写下预计用时和返回点。", result: "陈先生按图离开，临走前说“这样说清楚就行”。", effects: { satisfaction: 1, trust: 1, professionalism: 1 } },
+            { key: "2", text: "把清单交给他，请他根据兴趣自行选择。", result: "信息给到了，但陈先生仍觉得自己还要重新判断。", effects: { satisfaction: -1, professionalism: -1 } }
+          ]
+        }
+      ],
+      complaint_B: [
+        {
+          title: "支线一：责任解释引发反弹",
+          label: "情绪升级",
+          text: "陈先生听到“不是我们的责任”后声音提高。旁边一位游客也说：“那至少应该提前告知吧？”",
+          thought: "林夏意识到，争论责任会让更多游客加入不满。",
+          options: [
+            { key: "1", text: "立即停止争辩，改口承认告知不够及时，并询问最急需的信息。", result: "陈先生语气仍硬，但愿意说出自己想看哪些点位。", effects: { trust: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "继续说明天气和客流都超出预期。", result: "围观游客增多，赵主管开始向这边走来。", effects: { satisfaction: -1, trust: -1, pressure: 2 } }
+          ]
+        },
+        {
+          title: "支线二：主管靠近前",
+          label: "补救窗口",
+          text: "赵主管还没到，陈先生已经把手机举起来。林夏只有很短时间把局面拉回来。",
+          thought: "她需要先处理感受，再给出可见行动。",
+          options: [
+            { key: "1", text: "请他先给自己一分钟，现场写下可选路线并说明补偿性服务。", result: "陈先生暂时没有发布，愿意看她能不能真正解决问题。", effects: { satisfaction: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "提醒他发布内容要客观，避免误解。", result: "陈先生认为自己被威胁，投诉情绪继续上升。", effects: { trust: -1, pressure: 2 } }
+          ]
+        }
+      ],
+      complaint_C: [
+        {
+          title: "支线一：被转走的游客",
+          label: "首问责任",
+          text: "陈先生听到去前台登记后，转身走向更长的队伍。前台工作人员抬头看林夏，显然不知道发生了什么。",
+          thought: "林夏意识到，转交不是把问题推出去。",
+          options: [
+            { key: "1", text: "跟到前台，先向同事说明问题和游客诉求。", result: "前台能接上信息，陈先生的不满略有缓和。", effects: { trust: 1, professionalism: 1 } },
+            { key: "2", text: "留在原地继续接待，认为投诉登记由前台负责。", result: "陈先生在前台重复讲述不满，情绪再次升高。", effects: { trust: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：前台队伍变慢",
+          label: "协同代价",
+          text: "投诉登记占用了前台窗口，后面游客开始询问为什么这么慢。赵主管看向林夏，示意她协助分流。",
+          thought: "她需要为自己的转交承担后续协调。",
+          options: [
+            { key: "1", text: "在前台旁设临时咨询点，先回答简单路线问题。", result: "前台压力减轻，投诉处理也能继续进行。", effects: { satisfaction: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "等待前台处理完投诉，再恢复正常咨询。", result: "队伍越排越长，其他游客的不满开始累积。", effects: { satisfaction: -1, pressure: 2 } }
+          ]
+        }
+      ],
+      coordination_A: [
+        {
+          title: "支线一：只盯着最大声音",
+          label: "优先级偏差",
+          text: "陈先生的问题被优先处理了，但研学团堵在入口，王女士带着孩子被人流挤到边上。",
+          thought: "林夏看到，单点安抚不等于全场稳定。",
+          options: [
+            { key: "1", text: "暂停与陈先生的细节沟通，先请研学团让出主通道。", result: "主通道恢复一点空间，陈先生虽然不满但能看到现场确实需要分流。", effects: { safety: 1, professionalism: 1 } },
+            { key: "2", text: "继续把陈先生处理完，再顾及其他游客。", result: "陈先生安静了，但入口拥堵更明显。", effects: { safety: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：孩子被挤到通道边",
+          label: "风险补救",
+          text: "王女士抱起孩子，表情紧张。赵主管提醒：“先看风险人群。”",
+          thought: "林夏需要重新调整优先顺序。",
+          options: [
+            { key: "1", text: "请亲子游客先从侧边防滑通道离开拥堵区。", result: "孩子离开人流中心，王女士明显安心。", effects: { safety: 2, satisfaction: 1, pressure: -1 } },
+            { key: "2", text: "请王女士稍等，等前面队伍走完。", result: "等待中人流继续挤压，亲子游客体验下降。", effects: { safety: -1, satisfaction: -1 } }
+          ]
+        }
+      ],
+      coordination_B: [
+        {
+          title: "支线一：三类游客分流",
+          label: "现场指令",
+          text: "林夏开始分流：研学团、亲子游客、散客分别需要不同方向。大厅嘈杂，她必须让指令短而清楚。",
+          thought: "清楚的现场语言，比长解释更有效。",
+          options: [
+            { key: "1", text: "用手势配合短句：“研学团右侧，亲子走蓝线，散客到等候区。”", result: "游客能迅速跟上方向，赵主管点头示意。", effects: { safety: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "详细解释每类游客为什么这样安排。", result: "理由充分，但现场太吵，很多人只听到一半。", effects: { professionalism: 0, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：散客追问开放点位",
+          label: "资源分配",
+          text: "散客进入等候区后，有人追问：“哪些点还开放？”如果逐个回答，队伍会再次停住。",
+          thought: "她需要用工具减少重复解释。",
+          options: [
+            { key: "1", text: "发放开放点位卡，并请游客按卡片颜色选择线路。", result: "散客咨询被分成几类，队伍移动速度提高。", effects: { satisfaction: 1, professionalism: 1, pressure: -1 } },
+            { key: "2", text: "对每位游客口头说明当前开放情况。", result: "说明很认真，但队伍前进速度变慢。", effects: { trust: 1, pressure: 1 } }
+          ]
+        }
+      ],
+      coordination_C: [
+        {
+          title: "支线一：离开岗位汇报",
+          label: "现场空档",
+          text: "林夏转身去找赵主管，咨询点短暂无人回应。研学团和散客在入口互相让路，反而更堵。",
+          thought: "请求支持没有错，但岗位上的基本引导不能空掉。",
+          options: [
+            { key: "1", text: "回头先留下一句临时指令，再去找主管确认。", result: "游客至少知道先停在哪里，现场没有继续扩散。", effects: { safety: 1, professionalism: 1 } },
+            { key: "2", text: "先找到主管再说，避免自己判断失误。", result: "这段空档让拥堵继续扩大，主管回来时要先处理秩序。", effects: { safety: -1, pressure: 2 } }
+          ]
+        },
+        {
+          title: "支线二：主管要求即时处理",
+          label: "岗位责任",
+          text: "赵主管说：“你可以汇报，但先做基础分流。”林夏回到大厅，游客都在看她。",
+          thought: "她需要从等待指令转为承担现场动作。",
+          options: [
+            { key: "1", text: "先请研学团靠右排队，再把亲子游客引到休息区。", result: "两个最容易影响秩序的群体先稳定下来。", effects: { safety: 1, trust: 1, pressure: -1 } },
+            { key: "2", text: "请所有游客原地等待主管安排。", result: "指令简单却没有分流效果，游客仍堵在原处。", effects: { satisfaction: -1, professionalism: -1 } }
+          ]
+        }
+      ],
+      review_A: [
+        {
+          title: "支线一：天气之外的问题",
+          label: "复盘深度",
+          text: "林夏说天气不好，赵主管追问：“如果明天还下雨，你会提前准备什么？”",
+          thought: "她发现复盘不能只停在原因解释。",
+          options: [
+            { key: "1", text: "补充雨天替代路线、分流话术和任务卡准备。", result: "赵主管听到了可执行的改进方向。", effects: { professionalism: 2, trust: 1 } },
+            { key: "2", text: "继续强调今天情况特殊，平时不会这么乱。", result: "赵主管认为她还没有把经验转化为方法。", effects: { professionalism: -1, trust: -1 } }
+          ]
+        },
+        {
+          title: "支线二：复盘记录表",
+          label: "改进证据",
+          text: "桌上有一张空白复盘表，需要填写“问题、原因、措施、结果”。林夏停在“原因”一栏。",
+          thought: "她要把今天的混乱拆成能改的部分。",
+          options: [
+            { key: "1", text: "把问题分成天气风险、游客情绪、动线拥堵三类填写。", result: "复盘表有了结构，后续训练方向更明确。", effects: { professionalism: 1, pressure: -1 } },
+            { key: "2", text: "简单写“天气导致计划变化”，尽快完成表格。", result: "表格完成了，但对下一次接待帮助有限。", effects: { professionalism: -1 } }
+          ]
+        }
+      ],
+      review_B: [
+        {
+          title: "支线一：结构化复盘",
+          label: "经验提炼",
+          text: "林夏按“问题—需求—策略—结果—改进”复盘。赵主管问：“今天你最重要的一个变化是什么？”",
+          thought: "她需要说出自己的成长，而不是只罗列事情。",
+          options: [
+            { key: "1", text: "说明自己从背流程，转向先判断对象需求和现场风险。", result: "赵主管认可这是岗位意识的核心变化。", effects: { professionalism: 1, trust: 1 } },
+            { key: "2", text: "说明自己今天说了很多话、跑了很多地方。", result: "辛苦被看见了，但成长点不够清楚。", effects: { professionalism: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：下一次怎么做",
+          label: "迁移应用",
+          text: "赵主管让她写下三条下次可直接使用的做法。林夏看着今天的临时路线图。",
+          thought: "真正的复盘要能带到下一次工作里。",
+          options: [
+            { key: "1", text: "写下雨天预案、安抚话术模板和分流卡准备。", result: "三条做法具体可用，赵主管建议她整理成实习笔记。", effects: { professionalism: 2, satisfaction: 1 } },
+            { key: "2", text: "写下“保持冷静、态度热情、听从安排”。", result: "方向没错，但过于笼统，难以指导真实现场。", effects: { professionalism: -1 } }
+          ]
+        }
+      ],
+      review_C: [
+        {
+          title: "支线一：辛苦与结果",
+          label: "评价视角",
+          text: "林夏强调自己很忙，赵主管点头：“我看到了。但你觉得游客看到的是你的辛苦，还是问题有没有解决？”",
+          thought: "她意识到职业评价最终会落到服务结果上。",
+          options: [
+            { key: "1", text: "承认辛苦之外，还要看游客是否清楚下一步。", result: "赵主管认可她能把关注点转回服务对象。", effects: { professionalism: 1, trust: 1 } },
+            { key: "2", text: "继续说明自己已经尽力，希望被理解。", result: "赵主管表示理解，但认为她还需要结果意识。", effects: { professionalism: -1, pressure: 1 } }
+          ]
+        },
+        {
+          title: "支线二：重新描述一天",
+          label: "反思补救",
+          text: "赵主管给她一次机会：“不用讲辛苦，重新说一个你今天处理得不够好的节点。”",
+          thought: "林夏需要具体面对一个问题。",
+          options: [
+            { key: "1", text: "选择投诉或分流节点，说明自己当时忽视了什么。", result: "复盘开始变具体，赵主管能给出针对性建议。", effects: { professionalism: 1, pressure: -1 } },
+            { key: "2", text: "说整体都还可以，只是人太多。", result: "复盘又回到外部原因，成长空间没有展开。", effects: { trust: -1, professionalism: -1 } }
+          ]
+        }
+      ]
+    };
+
+    // 每个主线选择都会进入 1-2 页支线剧情。支线页也有选项，但选项只做轻量变量调整，
+    // 不继续分叉成复杂树，确保叙事感增强，同时仍能稳定回到主线。
+    function buildBranchPages(chapter, choice) {
+      return branchLibrary[`${chapter.id}_${choice.key}`] || [];
+    }
+
+    function renderBranchPage() {
+      const chapter = chapters[state.chapterIndex];
+      const choice = state.lastChoice;
+      const role = roles.find(item => item.name === chapter.role) || roles[0];
+      const pages = buildBranchPages(chapter, choice);
+      const page = pages[state.branchPageIndex];
+      document.getElementById("branchChapter").textContent = chapter.title;
+      document.getElementById("branchTitle").textContent = page.title;
+      document.getElementById("branchPageNote").textContent = `第 ${state.branchPageIndex + 1} / ${pages.length} 页`;
+      document.getElementById("branchPlace").textContent = chapter.place;
+      document.getElementById("branchChoice").textContent = `已选择 ${choice.key}`;
+      document.getElementById("branchAvatar").textContent = chapter.role;
+      document.getElementById("branchAvatar").style.background = role.color;
+      document.getElementById("branchSpeaker").textContent = chapter.role;
+      document.getElementById("branchNeed").textContent = chapter.need;
+      document.getElementById("branchLabel").textContent = page.label;
+      document.getElementById("branchText").textContent = page.text;
+      document.getElementById("branchThought").textContent = page.thought;
+      document.getElementById("branchChoiceList").innerHTML = page.options.map((option, index) => `
+        <button class="choice" onclick="selectBranchChoice(${index})">
+          <strong>${option.key}.</strong>${option.text}
+        </button>
+      `).join("");
+      renderStats("branchStatsPanel");
+    }
+
+    function selectBranchChoice(optionIndex) {
+      const chapter = chapters[state.chapterIndex];
+      const pages = buildBranchPages(chapter, state.lastChoice);
+      const page = pages[state.branchPageIndex];
+      const option = page.options[optionIndex];
+      applyEffects(option.effects);
+      state.branchPath.push({
+        chapter: chapter.title,
+        mainChoice: state.lastChoice.key,
+        page: page.title,
+        key: option.key,
+        text: option.text,
+        result: option.result,
+        effects: option.effects
+      });
+
+      state.branchPageIndex += 1;
+      if (state.branchPageIndex >= pages.length) {
+        renderFeedback(state.lastChoice);
+        showScreen("feedbackScreen", "选择反馈");
+        return;
+      }
+      renderBranchPage();
+      showScreen("branchScreen", "支线展开");
+    }
+
+    function renderFeedback(choice) {
+      document.getElementById("feedbackReaction").textContent = choice.reaction;
+      document.getElementById("feedbackConsequence").textContent = choice.consequence;
+      document.getElementById("feedbackTip").textContent = choice.tip;
+      const specialBox = document.getElementById("specialBox");
+      if (choice.special) {
+        specialBox.style.display = "block";
+        document.getElementById("feedbackSpecial").textContent = choice.special;
+      } else {
+        specialBox.style.display = "none";
+      }
+
+      const deltaList = document.getElementById("deltaList");
+      deltaList.innerHTML = Object.entries(choice.effects).map(([key, value]) => {
+        const className = value > 0 ? "positive" : value < 0 ? "negative" : "";
+        const sign = value > 0 ? "+" : "";
+        return `<span class="delta ${className}">${variables[key]} ${sign}${value}</span>`;
+      }).join("");
+      renderStats("feedbackStatsPanel");
+    }
+
+    function nextChapter() {
+      state.chapterIndex += 1;
+      if (state.chapterIndex >= chapters.length) {
+        renderEnding();
+        showScreen("endingScreen", "学习记录");
+        return;
+      }
+      renderChapter();
+      showScreen("storyScreen", "接待进行中");
+    }
+
+    function renderProgress() {
+      const current = state.chapterIndex + 1;
+      const total = chapters.length;
+      const percent = Math.round((state.chapterIndex / total) * 100);
+      document.getElementById("progressText").textContent = `第 ${current} / ${total} 章`;
+      document.getElementById("progressPercent").textContent = `${percent}%`;
+      document.getElementById("progressFill").style.width = `${percent}%`;
+    }
+
+    function renderStats(targetId) {
+      const panel = document.getElementById(targetId);
+      panel.innerHTML = Object.entries(variables).map(([key, label]) => {
+        const value = state.stats[key];
+        const normalized = Math.max(0, Math.min(100, key === "pressure" ? 50 + value * 7 : 50 + value * 7));
+        const fillColor = key === "pressure" && value > 4 ? "var(--danger)" : "var(--green)";
+        return `
+          <div class="stat">
+            <div class="stat-line"><span>${label}</span><span>${value}</span></div>
+            <div class="meter"><div class="meter-fill" style="width:${normalized}%;background:${fillColor}"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function optionUtility(effects) {
+      return (effects.safety || 0)
+        + (effects.satisfaction || 0)
+        + (effects.trust || 0)
+        + (effects.professionalism || 0)
+        - (effects.pressure || 0);
+    }
+
+    function scoreMainChoice(effects) {
+      const utility = optionUtility(effects);
+      if (utility >= 8) return 10;
+      if (utility >= 2) return 7;
+      if (utility >= 0) return 5;
+      if (utility >= -4) return 3;
+      return 1;
+    }
+
+    function scoreBranchChoice(effects) {
+      const utility = optionUtility(effects);
+      if (utility >= 2) return 2;
+      if (utility >= 0) return 1;
+      return 0;
+    }
+
+    function calculateScoreBreakdown() {
+      const mainScore = state.path.reduce((sum, item) => sum + scoreMainChoice(item.effects), 0);
+      const branchRaw = state.branchPath.reduce((sum, item) => sum + scoreBranchChoice(item.effects), 0);
+      const branchMaxRaw = chapters.length * 2 * 2;
+      const branchScore = Math.round((branchRaw / branchMaxRaw) * 30);
+      const total = Math.max(0, Math.min(100, mainScore + branchScore));
+      return { total, mainScore, branchScore, branchRaw, branchMaxRaw };
+    }
+
+    function calculateScore() {
+      return calculateScoreBreakdown().total;
+    }
+
+    function getEnding() {
+      const score = calculateScore();
+      const { safety, satisfaction, trust, professionalism, pressure } = state.stats;
+      if (safety >= 8 && trust >= 8 && professionalism >= 9 && pressure <= 0 && score >= 85) {
+        return {
+          name: "结局一：优秀结局《雾散之后》",
+          story: "研学团顺利完成替代任务，学生提交了线索记录，李老师认可林夏的协调能力。赵主管认为她已经具备初步岗位意识：能先判断安全，再识别需求，并把方案说清楚。傍晚雾散时，林夏第一次觉得自己不只是背熟流程，而是真的接住了一个复杂现场。"
+        };
+      }
+      if (safety <= 1 || pressure >= 10) {
+        return {
+          name: "结局三：风险结局《被忽视的细节》",
+          story: "由于前期判断不足，现场秩序一度混乱，游客投诉增加。虽然任务最终收尾，但林夏意识到旅游服务不能只看眼前对话，更要提前考虑安全、动线和情绪扩散。赵主管要求她重新训练突发情况中的优先级判断。"
+        };
+      }
+      if (score <= 45 || (trust <= 0 && satisfaction <= 0 && professionalism <= 0)) {
+        return {
+          name: "结局四：待提升结局《只是完成流程》",
+          story: "林夏完成了基本接待流程，却没有真正回应不同游客的需求。学生觉得活动参与感不足，教师缺少成果支撑，个别游客仍感到被敷衍。赵主管建议她重新训练游客沟通、情境判断和方案表达。"
+        };
+      }
+      return {
+        name: "结局二：合格结局《有惊无险的一天》",
+        story: "接待任务基本完成，安全没有出现明显问题，但部分游客体验一般。赵主管提醒林夏：服务不能只靠态度，还需要能执行的方案、清楚的表达和及时的反馈。林夏已经迈出第一步，下一步要把稳定发挥变成职业习惯。"
+      };
+    }
+
+    function renderEnding() {
+      const ending = getEnding();
+      const score = calculateScoreBreakdown();
+      document.getElementById("endingTitle").textContent = ending.name;
+      document.getElementById("endingStory").textContent = ending.story;
+      document.getElementById("finalScore").textContent = `总分：${score.total} / 100（主线 ${score.mainScore} / 70，支线 ${score.branchScore} / 30）`;
+      renderStats("endingStatsPanel");
+      renderPath();
+      renderAbilityAnalysis();
+      document.getElementById("reflectionList").innerHTML = reflections.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function renderPath() {
+      const pathList = document.getElementById("pathList");
+      pathList.innerHTML = state.path.map(item => `
+        <div class="path-item">
+          <strong>${item.chapter}</strong><br />
+          ${item.role}｜选择 ${item.key}：${item.text}<br />
+          <span style="color: var(--muted);">主线得分：${scoreMainChoice(item.effects)} / 10</span>
+          ${renderBranchPathForChapter(item.chapter, item.key)}
+        </div>
+      `).join("");
+    }
+
+    function renderBranchPathForChapter(chapterTitle, mainChoiceKey) {
+      const branchItems = state.branchPath.filter(item => item.chapter === chapterTitle && item.mainChoice === mainChoiceKey);
+      if (!branchItems.length) return "";
+      return `<div style="margin-top: 8px;">${branchItems.map(item => `
+        <div>支线 ${item.key}：${item.text}<br /><span style="color: var(--muted);">${item.result}｜过程得分：${scoreBranchChoice(item.effects)} / 2</span></div>
+      `).join("")}</div>`;
+    }
+
+    function levelText(value, type) {
+      if (type === "pressure") {
+        if (value <= 0) return "稳定";
+        if (value <= 6) return "可控";
+        return "偏高";
+      }
+      if (value >= 8) return "突出";
+      if (value >= 3) return "基本达成";
+      return "需要提升";
+    }
+
+    function buildAbilityAnalysis() {
+      const s = state.stats;
+      return [
+        {
+          title: "游客需求识别",
+          level: levelText(s.satisfaction + s.trust, "normal"),
+          text: s.satisfaction + s.trust >= 12
+            ? "你能从游客话语中看到真实需求，例如安全感、参与感、效率和学习成果，并能匹配不同人群提出建议。"
+            : s.satisfaction + s.trust >= 4
+              ? "你能识别部分游客需求，但有时停留在表面回应。后续可练习先判断对象类型，再筛选关键信息。"
+              : "你较容易把游客问题当成普通咨询处理，忽视其背后的情绪、身份和目标，需要加强需求追问。"
+        },
+        {
+          title: "服务沟通表达",
+          level: levelText(s.professionalism + s.satisfaction, "normal"),
+          text: s.professionalism + s.satisfaction >= 13
+            ? "你的表达能做到先安抚、再解释、再给方案，语言清楚且具有行动指向。"
+            : s.professionalism + s.satisfaction >= 5
+              ? "你的沟通态度较好，但有些节点缺少具体步骤或成果说明，容易让游客仍然不确定。"
+              : "你的表达容易变成命令、推脱或空泛安慰，需要训练职业语言的结构。"
+        },
+        {
+          title: "突发事件应对",
+          level: levelText(s.safety - s.pressure, "normal"),
+          text: s.safety >= 8 && s.pressure <= 2
+            ? "你能把安全、秩序和体验放在同一个方案中处理，面对拥堵和投诉仍能保持优先级。"
+            : s.safety >= 2
+              ? "你基本守住了安全底线，但在多方冲突同时出现时，优先顺序还可以更清楚。"
+              : "你的风险判断不足，容易为了体验或眼前压力忽视安全与动线管理。"
+        },
+        {
+          title: "职业反思能力",
+          level: levelText(s.professionalism + s.trust - Math.max(0, s.pressure), "normal"),
+          text: s.professionalism >= 9 && s.trust >= 6
+            ? "你能把经历整理成可复用方法，说明已经开始形成岗位意识。"
+            : s.professionalism >= 3
+              ? "你能看到自己的部分问题，但复盘还需要更多证据、结果反馈和改进动作。"
+              : "你更关注自己是否辛苦或流程是否完成，暂时缺少面向改进的职业复盘。"
+        }
+      ];
+    }
+
+    function renderAbilityAnalysis() {
+      const abilityGrid = document.getElementById("abilityGrid");
+      abilityGrid.innerHTML = buildAbilityAnalysis().map(item => `
+        <article class="analysis-card">
+          <h3>${item.title}</h3>
+          <span class="tag">${item.level}</span>
+          <p>${item.text}</p>
+        </article>
+      `).join("");
+    }
+
+    function buildRecordText() {
+      const score = calculateScoreBreakdown();
+      const statsText = Object.entries(variables)
+        .map(([key, label]) => `${label}：${state.stats[key]}`)
+        .join("\n");
+      const pathText = state.path
+        .map((item, index) => {
+          const branchText = state.branchPath
+            .filter(branch => branch.chapter === item.chapter && branch.mainChoice === item.key)
+            .map(branch => `   - 支线${branch.key}：${branch.text}；结果：${branch.result}；过程得分：${scoreBranchChoice(branch.effects)} / 2`)
+            .join("\n");
+          return `${index + 1}. ${item.chapter}｜${item.role}｜选择${item.key}：${item.text}；主线得分：${scoreMainChoice(item.effects)} / 10${branchText ? "\n" + branchText : ""}`;
+        })
+        .join("\n");
+      const abilityText = buildAbilityAnalysis()
+        .map(item => `${item.title}（${item.level}）：${item.text}`)
+        .join("\n");
+      return `《雾中抵达：一场研学接待危机》学习记录\n\n${document.getElementById("endingTitle").textContent}\n总分：${score.total} / 100\n主线得分：${score.mainScore} / 70\n支线得分：${score.branchScore} / 30\n\n变量结果：\n${statsText}\n\n选择路径：\n${pathText}\n\n职业能力分析：\n${abilityText}\n\n反思问题：\n${reflections.map((item, i) => `${i + 1}. ${item}`).join("\n")}`;
+    }
+
+    async function copyRecord() {
+      const text = buildRecordText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("学习记录已复制");
+      } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        showToast("学习记录已复制");
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    renderRoles();
+  </script>
+</body>
+</html>
